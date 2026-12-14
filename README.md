@@ -60,7 +60,7 @@ DeepSeek Harness 插件，界面名「**大量小文件读写优化**」：一�
 # 从 GitHub 安装
 dsh plugin --profile desktop add github:Knot-chord/dsh-bulk-io
 # 锁版本
-dsh plugin --profile desktop add "github:Knot-chord/dsh-bulk-io#v0.1.0"
+dsh plugin --profile desktop add "github:Knot-chord/dsh-bulk-io#v0.1.4"
 
 # 开发时直接链本地目录（改完重载即生效，不产生副本）
 dsh plugin --profile desktop add link:D:/path/to/dsh-bulk-io
