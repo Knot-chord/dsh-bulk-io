@@ -282,6 +282,25 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 
 ## 变更
 
+### 0.1.4
+
+- `engines.dsh` 改为 `>=0.2.1-rc.5 <=0.3.0-rc.1`：上限取实测过的最高版本，不为尚未发布的版本背书。
+- README 记录 0.2.2-rc.3 → 0.3.0-rc.1 的升级指南核对：命中本插件接口的三条均无需改代码。
+
+### 0.1.3
+
+- 适配 DSH 0.3：放宽 `engines.dsh` 让 0.3.0-rc.1 能加载；兼容表记录 0.3.0-rc.1，六个工具逐一实机跑通。
+- 该版把上限写成 `<0.4.0`，属于为未发布版本背书，0.1.4 已收紧。
+
+### 0.1.2
+
+- 六个工具的描述改为先讲「这是什么」再讲「何时用」：write/read 以 "Fast batched … for many small files" 开头，transfer 是 "Fast copy, move or sync for many files"，delete 是 "Fast batched delete"，scan 是 "Fast size overview of a huge tree"。
+- 提示词补一行原理：一个文件要几次系统调用，所以大量小文件逐个处理才慢；这些工具减的是每文件调用次数，不是单次调用的速度。
+
+### 0.1.1
+
+- `new Worker(...)` 显式设置 `execArgv: []`：宿主带 `--input-type`/`--eval` 启动时，Worker 继承该参数会直接抛错，线程池静默失效退化为单线程。
+
 ### 0.1.0
 
 首个可用版本。
@@ -292,12 +311,12 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 - 按平面的成本报告：primitives/s、数据平面速率、每千文件耗时
 - 投影式转后台，不按固定文件数
 
-支持 DSH `>=0.2.1-rc.5 <=0.3.0-rc.1`。上限就是实测过的最高版本——rc 刚发布，没有理由替未来的版本背书。
+支持 DSH `>=0.2.1-rc.5 <=0.3.0-rc.1`。
 
 ## 开发与验证
 
 ```sh
-node test/engine.test.mjs      # 30 项：写入/读取/扫描/传输/删除/进度/安全
+node test/engine.test.mjs      # 31 项：写入/读取/扫描/传输/删除/进度/安全
 node lib/cli.mjs doctor        # 本机体检：原语成本、探测结果、策略选择
 node lib/cli.mjs scan <path>   # 不经过 DSH 直接看一个树有多大
 ```
