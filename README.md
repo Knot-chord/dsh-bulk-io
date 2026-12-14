@@ -4,11 +4,11 @@ DeepSeek Harness 插件，界面名「**大量小文件读写优化**」：一�
 
 > 名字四要素：**大量**（bulk，一次调用顶几万次）· **小文件**（逐个文件的系统调用才是瓶颈）· **读写**（`io`，含建立在读写之上的扫描/复制/移动/删除）· **优化**（线程池、rename、最便宜的原生路径）。
 
-![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%3C0.3.0-blue)
+![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%3C0.4.0-blue)
 ![CI](https://github.com/Knot-chord/dsh-bulk-io/actions/workflows/ci.yml/badge.svg)
-![tests](https://img.shields.io/badge/tests-30%20passed-green)
+![tests](https://img.shields.io/badge/tests-31%20passed-green)
 ![pack](https://img.shields.io/badge/pack-13%20modules-brightgreen)
-![version](https://img.shields.io/badge/version-0.1.2-blue)
+![version](https://img.shields.io/badge/version-0.1.3-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![platform](https://img.shields.io/badge/platform-Windows%2011%20%2B%20NTFS-lightgrey)
@@ -66,7 +66,7 @@ dsh plugin --profile desktop add "github:Knot-chord/dsh-bulk-io#v0.1.0"
 dsh plugin --profile desktop add link:D:/path/to/dsh-bulk-io
 ```
 
-前置条件：DSH `>=0.2.1-rc.5`、Node `>=20`、Windows 11 + NTFS。装完重载 profile 或重启 DSH，工具列表出现 `bulk_write` 等即可。自测：`node test/engine.test.mjs`（30 项，零依赖）。
+前置条件：DSH `>=0.2.1-rc.5`、Node `>=20`、Windows 11 + NTFS。装完重载 profile 或重启 DSH，工具列表出现 `bulk_write` 等即可。自测：`node test/engine.test.mjs`（31 项，零依赖）。
 
 ### 装完先验四件事
 
@@ -218,7 +218,7 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 
 | 项 | 要求 |
 |---|---|
-| DSH | `>=0.2.1-rc.5 <0.3.0`（`engines.dsh`） |
+| DSH | `>=0.2.1-rc.5 <0.4.0`（`engines.dsh`） |
 | Node | `>=20` |
 | 运行时依赖 | 无 |
 | 平台 | Windows 11 + NTFS |
@@ -227,7 +227,8 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 
 | DSH 版本 | 等级 | 依据 |
 |---|---|---|
-| `0.2.2-rc.3` | **推荐** | 日常使用；六个工具全路径跑过 |
+| `0.3.0-rc.1` | **推荐** | 当前版本；六个工具逐一实机跑通（写/读/扫描/复制/后台任务/删除） |
+| `0.2.2-rc.3` | **兼容** | 前一代日常使用；六个工具全路径跑过 |
 | `0.2.1-rc.5` | **兼容** | 独立 `DSH_HOME` 沙盒：装入 → `--dump-config` 含 `id: bulk-io` → 启动无加载错误 → 模型实际调用 `bulk_scan` 并拿到结果 |
 | `0.2.0-rc.2` | 不保证 | 低于下界，未测 |
 
@@ -279,7 +280,7 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 - 按平面的成本报告：primitives/s、数据平面速率、每千文件耗时
 - 投影式转后台，不按固定文件数
 
-支持 DSH `>=0.2.1-rc.5`，实测 `0.2.2-rc.3`。
+支持 DSH `>=0.2.1-rc.5 <0.4.0`，实测 `0.2.1-rc.5`、`0.2.2-rc.3`、`0.3.0-rc.1`。
 
 ## 开发与验证
 
