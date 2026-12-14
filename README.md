@@ -8,7 +8,7 @@ DeepSeek Harness 插件，界面名「**大量小文件读写优化**」：一�
 ![CI](https://github.com/Knot-chord/dsh-bulk-io/actions/workflows/ci.yml/badge.svg)
 ![tests](https://img.shields.io/badge/tests-30%20passed-green)
 ![pack](https://img.shields.io/badge/pack-13%20modules-brightgreen)
-![version](https://img.shields.io/badge/version-0.1.0-blue)
+![version](https://img.shields.io/badge/version-0.1.2-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![platform](https://img.shields.io/badge/platform-Windows%2011%20%2B%20NTFS-lightgrey)

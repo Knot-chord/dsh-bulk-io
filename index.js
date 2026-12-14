@@ -39,6 +39,7 @@ import {
 export const inject = ['tools', 'systemPrompt']
 
 const PROMPT = `## Bulk small-file I/O (read/write optimizer)
+Purpose: a file costs a few system calls, so many small files are slow one at a time. These tools cut the number of calls per file — not the speed of one call.
 Trigger: the work touches more than ~5 files, or any directory you did not just create. One bulk call replaces N tool calls and N shell spawns.
 - writing or replacing many files -> bulk_write (creates parents, reports per-file failures)
 - reading several files -> bulk_read with include globs, not one read per file
@@ -192,7 +193,7 @@ export function apply (ctx) {
   tool(ctx, {
     name: 'bulk_write',
     description:
-      'Use when a task creates, generates or replaces more than a handful of files: one round trip instead of one per file, parent directories created, writes spread over worker threads, and per-file failures reported instead of stopping at the first. Paths with base64:true are written as decoded bytes.',
+      'Fast batched write for many small files: one round trip instead of one per file, parent directories created, writes spread over worker threads, and per-file failures reported instead of stopping at the first. Paths with base64:true are written as decoded bytes.',
     parameters: {
       type: 'object',
       properties: {
@@ -245,7 +246,7 @@ export function apply (ctx) {
   tool(ctx, {
     name: 'bulk_read',
     description:
-      'Use when a task needs the contents of several files or a whole tree: one call with globs and a byte budget instead of one read per file. Pass paths for an explicit list, or include/exclude globs. Every file prefix says whether it was truncated or omitted, so you always know what you did not see. Binary files are skipped unless binary is base64 or hex.',
+      'Fast batched read for many small files: one call with globs and a byte budget instead of one read per file. Pass paths for an explicit list, or include/exclude globs. Every file prefix says whether it was truncated or omitted, so you always know what you did not see. Binary files are skipped unless binary is base64 or hex.',
     parameters: {
       type: 'object',
       properties: {
@@ -289,7 +290,7 @@ export function apply (ctx) {
   tool(ctx, {
     name: 'bulk_transfer',
     description:
-      'Use when copying, moving or syncing a tree rather than a file or two. A move inside one volume is a rename (instant, no data copied). Other copies pick the cheapest available path: parallel file copies, Windows robocopy /MT, or one tar|zstd stream for a high-latency destination. Directory sources keep their name under dest; glob sources keep their relative path.',
+      'Fast copy, move or sync for many files: a move inside one volume is a rename (instant, no data copied). Other copies pick the cheapest available path: parallel file copies, Windows robocopy /MT, or one tar|zstd stream for a high-latency destination. Directory sources keep their name under dest; glob sources keep their relative path.',
     parameters: {
       type: 'object',
       properties: {
@@ -346,7 +347,7 @@ export function apply (ctx) {
   tool(ctx, {
     name: 'bulk_delete',
     description:
-      'Use when deleting files or whole trees; measure first with bulk_scan. Reversible by default: without permanent, a directory target costs one rename into <root>/.dsh-trash/<timestamp>/ with a manifest.json, so a wrong glob is undone by moving it back. permanent:true splits the tree into subtrees, deletes them in parallel and reports file-accurate progress; quarantine:true renames entries to <name>.old-<stamp> in place instead (instant, nothing walked). A target is refused when it cannot be proven inside root on the resolved filesystem — which includes a path that reaches outside through a junction — and when it is the root itself or a drive root.',
+      'Fast batched delete for many files or whole trees; measure first with bulk_scan. Reversible by default: without permanent, a directory target costs one rename into <root>/.dsh-trash/<timestamp>/ with a manifest.json, so a wrong glob is undone by moving it back. permanent:true splits the tree into subtrees, deletes them in parallel and reports file-accurate progress; quarantine:true renames entries to <name>.old-<stamp> in place instead (instant, nothing walked). A target is refused when it cannot be proven inside root on the resolved filesystem — which includes a path that reaches outside through a junction — and when it is the root itself or a drive root.',
     parameters: {
       type: 'object',
       properties: {
@@ -413,7 +414,7 @@ export function apply (ctx) {
   tool(ctx, {
     name: 'bulk_scan',
     description:
-      'Use before moving or deleting a tree, or when a directory has far too many files to list. Returns file count, total bytes, an extension histogram and the largest members without listing anything. One pass over the tree, bounded aggregates in memory, so it answers for hundreds of thousands of files where a listing would not fit.',
+      'Fast size overview of a huge tree without listing it: file count, total bytes, an extension histogram and the largest members. One pass over the tree, bounded aggregates in memory, so it answers for hundreds of thousands of files where a listing would not fit.',
     parameters: {
       type: 'object',
       properties: {
@@ -447,7 +448,7 @@ export function apply (ctx) {
   tool(ctx, {
     name: 'bulk_job',
     description:
-      'Watch a background bulk operation. With no id it lists recent jobs. With an id it returns one progress snapshot, waiting up to waitSeconds for something to change, so calling it in a loop turns a long copy into visible movement instead of a silent wait; once the job finished its full result is included. cancel:true asks a running job to stop.',
+      'Watch a long-running bulk operation. With no id it lists recent jobs. With an id it returns one progress snapshot, waiting up to waitSeconds for something to change, so calling it in a loop turns a long copy into visible movement instead of a silent wait; once the job finished its full result is included. cancel:true asks a running job to stop.',
     parameters: {
       type: 'object',
       properties: {
