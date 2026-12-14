@@ -4,11 +4,11 @@ DeepSeek Harness 插件，界面名「**大量小文件读写优化**」：一�
 
 > 名字四要素：**大量**（bulk，一次调用顶几万次）· **小文件**（逐个文件的系统调用才是瓶颈）· **读写**（`io`，含建立在读写之上的扫描/复制/移动/删除）· **优化**（线程池、rename、最便宜的原生路径）。
 
-![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%3C0.4.0-blue)
+![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%3C%3D0.3.0--rc.1-blue)
 ![CI](https://github.com/Knot-chord/dsh-bulk-io/actions/workflows/ci.yml/badge.svg)
 ![tests](https://img.shields.io/badge/tests-31%20passed-green)
 ![pack](https://img.shields.io/badge/pack-13%20modules-brightgreen)
-![version](https://img.shields.io/badge/version-0.1.3-blue)
+![version](https://img.shields.io/badge/version-0.1.4-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![platform](https://img.shields.io/badge/platform-Windows%2011%20%2B%20NTFS-lightgrey)
@@ -218,7 +218,7 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 
 | 项 | 要求 |
 |---|---|
-| DSH | `>=0.2.1-rc.5 <0.4.0`（`engines.dsh`） |
+| DSH | `>=0.2.1-rc.5 <=0.3.0-rc.1`（`engines.dsh`，上限即实测版本） |
 | Node | `>=20` |
 | 运行时依赖 | 无 |
 | 平台 | Windows 11 + NTFS |
@@ -243,6 +243,18 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 | `ctx.sandboxPolicy.resolve` | 写 / 移动 / 删除的边界 | 要么误拒，要么放过越界写入 |
 | `ctx.workingDirectory.get` | 相对路径的基准目录 | 相对路径落到进程目录而不是会话目录 |
 | `ctx.effect` | 注册与卸载清理 | 重载后线程池残留 |
+
+**升级指南核对（0.2.2-rc.3 → 0.3.0-rc.1）**
+
+按安装包内 `@deepseek-ai/dsh/docs/upgrade-guide` 逐条比对，命中本插件接口的有三条：
+
+| 指南 | 结论 |
+|---|---|
+| `v0.2.2-rc.4/workspace-write-boundary-follows-root` | 行为变化：`sandboxPolicy.resolve` 的 `workspaceRoot` 改为跟随会话工作目录。本插件本来就用 `workingDirectory.get` 解析相对路径，两者从此一致，无需改动 |
+| `v0.2.3-alpha.2/tool-registry-roots` | 移除了 `register(tool, { when })` 等接口。本插件只用单参数的 `register(definition)` + `execute`，六个工具在 0.3.0-rc.1 上实测通过 |
+| `v0.2.3-alpha.4/exec-host-rename` | 不涉及：本插件不使用 `ToolDefinition.environment` / `exec.environment` |
+
+未命中本插件接口的条目（含各项 Client 插槽与模型目录变更）未逐条处理。
 
 **版本差异**
 
@@ -280,7 +292,7 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 - 按平面的成本报告：primitives/s、数据平面速率、每千文件耗时
 - 投影式转后台，不按固定文件数
 
-支持 DSH `>=0.2.1-rc.5 <0.4.0`，实测 `0.2.1-rc.5`、`0.2.2-rc.3`、`0.3.0-rc.1`。
+支持 DSH `>=0.2.1-rc.5 <=0.3.0-rc.1`。上限就是实测过的最高版本——rc 刚发布，没有理由替未来的版本背书。
 
 ## 开发与验证
 
