@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-bulk-io",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Optimized bulk read and write for many small files (plus copy, move, delete): one tool call handles thousands of files through a warm worker-thread pool, native copy paths, robocopy and a tar|zstd stream, with a reversible trash for deletes.",
   "keywords": [
     "dsh",
@@ -24,7 +24,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.2.1-rc.5 <=0.3.0-rc.2"
+    "dsh": ">=0.2.1-rc.5 <=0.3.0-rc.3"
   },
   "main": "index.js",
   "exports": {
