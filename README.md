@@ -4,11 +4,11 @@ DeepSeek Harness 插件，界面名「**大量小文件读写优化**」：一�
 
 > 名字四要素：**大量**（bulk，一次调用顶几万次）· **小文件**（逐个文件的系统调用才是瓶颈）· **读写**（`io`，含建立在读写之上的扫描/复制/移动/删除）· **优化**（线程池、rename、最便宜的原生路径）。
 
-![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%3C%3D0.4.0--rc.1-blue)
+![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.5%20%3C0.5.0-blue)
 ![CI](https://github.com/Knot-chord/dsh-bulk-io/actions/workflows/ci.yml/badge.svg)
 ![tests](https://img.shields.io/badge/tests-31%20passed-green)
 ![pack](https://img.shields.io/badge/pack-13%20modules-brightgreen)
-![version](https://img.shields.io/badge/version-0.1.8-blue)
+![version](https://img.shields.io/badge/version-0.1.9-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![platform](https://img.shields.io/badge/platform-Windows%2011%20%2B%20NTFS-lightgrey)
@@ -218,7 +218,7 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 
 | 项 | 要求 |
 |---|---|
-| DSH | `>=0.2.1-rc.5 <=0.4.0-rc.1`（`engines.dsh`，上限即实测版本） |
+| DSH | `>=0.2.1-rc.5 <0.5.0`（`engines.dsh`，覆盖整个 0.4.x 系列；0.4.0-rc.1 已实测） |
 | Node | `>=20` |
 | 运行时依赖 | 无 |
 | 平台 | Windows 11 + NTFS |
@@ -286,6 +286,10 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 
 ## 变更
 
+### 0.1.9
+
+- `engines.dsh` 改为 `>=0.2.1-rc.5 <0.5.0`：覆盖整个 0.4.x 系列，不再为每个 rc 改上限；已实测 0.4.0-rc.1。
+
 ### 0.1.8
 
 - 适配 DSH 0.4.0-rc.1：`engines.dsh` 上限改为 `<=0.4.0-rc.1`；0.4.0-rc.1 上六个工具逐一实机跑通。
@@ -335,7 +339,7 @@ namespace plane only, no file data moved · 7,500 primitives at 16,903/s (3/file
 - 按平面的成本报告：primitives/s、数据平面速率、每千文件耗时
 - 投影式转后台，不按固定文件数
 
-支持 DSH `>=0.2.1-rc.5 <=0.4.0-rc.1`。
+支持 DSH `>=0.2.1-rc.5 <0.5.0`。。
 
 ## 开发与验证
 
@@ -350,3 +354,4 @@ node lib/cli.mjs scan <path>   # 不经过 DSH 直接看一个树有多大
 ## License
 
 MIT。零运行时依赖，只用 Node 自带模块和 Windows 自带的 `robocopy`、`tar`。设计上参考了 `dsh-capability-policy` 的分层取舍与 `dsh-element-ref` 的失败可见性，未复用其代码。
+
